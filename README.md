@@ -1,2 +1,2 @@
 # lib_serializer
-Serializer library written specifically for my chat app, WIP/
+Serializer library written specifically for my chat app, WIP.
