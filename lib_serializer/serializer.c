@@ -3,20 +3,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MAX_USERNAME_SIZE 20
-#define MAX_MESSAGE_SIZE 1024
+#define MAX_USER_SIZE 20
+#define MAX_SIZE 1024
 
-typedef struct message_t {
-    char username[MAX_USERNAME_SIZE];
-    char message[MAX_MESSAGE_SIZE];
+typedef struct message_t{
+    char username[MAX_USER_SIZE];
+    char message[MAX_SIZE];
     uint32_t flags;
 } message_t;
 
-void serialize(char* stream, size_t stream_size, struct message_t message){
-    if (stream_size <= MAX_MESSAGE_SIZE + MAX_USERNAME_SIZE + 10){
-        printf("bytestream is not big enough!\n");
-        return;
-    }
+void serialize(char* stream, struct message_t message){
     int offset = 0;
     if (snprintf(stream, sizeof(message.username), "%s", message.username) == -1){
         printf("snprintf() failed!\n");
@@ -28,7 +24,7 @@ void serialize(char* stream, size_t stream_size, struct message_t message){
         return;
     }
     offset += (int)sizeof(message.message);
-    if (snprintf(stream+offset, (size_t)10, "%u", message.flags) == -1){ //magic for now
+    if (snprintf(stream+offset, (size_t)20, "%u", message.flags) == -1){ //magic for now
         printf("snprintf() failed!\n");
         return;
     }
@@ -36,10 +32,6 @@ void serialize(char* stream, size_t stream_size, struct message_t message){
 }
 
 void deserialize(char* stream, struct message_t* message){
-    if (sizeof(stream) <= MAX_MESSAGE_SIZE + MAX_USERNAME_SIZE + 10){
-        printf("wrong stream argument\n");
-        return;
-    }
     int offset = 0;
     if (snprintf(message->username, sizeof(message->username), "%s", stream) == -1){
         printf("snprintf() failed!\n");
