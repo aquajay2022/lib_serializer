@@ -16,7 +16,7 @@ typedef struct message_t {
     uint32_t flags;
 } message_t;
 
-void serialize(char* stream, struct message_t message);
+void serialize(char* stream, size_t stream_size, struct message_t message);
 void deserialize(char* stream, struct message_t* message);
 
 #endif
